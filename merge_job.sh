@@ -1,0 +1,12 @@
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --time=12:00:00
+#SBATCH --mem=16G
+#SBATCH --cpus-per-task=1
+
+module purge
+module load bear-apps/2023a
+module load Python/3.11.3-GCCcore-12.3.0
+source venv/bin/activate
+
+python -u merge.py '034' xyz

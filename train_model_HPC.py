@@ -7,15 +7,15 @@ from NN_modules.activations import Tanh
 from NN_modules.optimizers import SGD, Adam
 from NN_modules.train_test import Train_2, Train_3
 
-#wr_3_1=np.load('outputs/100k_40k_750_6,2,0,1,1_m4__3_1_wr_100_2200.npz',allow_pickle=True)['sta']
-#wr_4_1=np.load('outputs/100k_40k_750_6,2,0,1,1_m4__4_1_wr_100_2200.npz',allow_pickle=True)['sta']
-#wr_0=np.load('outputs/100k_40k_750_6,2,0,1,1_m4__unknot_wr_100_2200.npz',allow_pickle=True)['sta']
+#wr_3_1=np.load('outputs/100k_40k_1200_6,2,0,1,1_m4__3_1_wr_100_2200.npz',allow_pickle=True)['sta']
+#wr_4_1=np.load('outputs/100k_40k_1200_6,2,0,1,1_m4__4_1_wr_100_2200.npz',allow_pickle=True)['sta']
+#wr_0=np.load('outputs/100k_40k_1200_6,2,0,1,1_m4__unknot_wr_100_2200.npz',allow_pickle=True)['sta']
 #lookup_table = {0: wr_0, 3_1: wr_3_1, 4_1: wr_4_1}
 
 
-arr_0=np.load('outputs/100k_40k_750_6,2,0,1,1_m4__unknot_xyz.npz',allow_pickle=True)['xyz']
-arr_3_1=np.load('outputs/100k_40k_750_6,2,0,1,1_m4__3_1_xyz.npz',allow_pickle=True)['xyz']
-arr_4_1=np.load('outputs/100k_40k_750_6,2,0,1,1_m4__4_1_xyz.npz',allow_pickle=True)['xyz']
+arr_0=np.load('outputs/100k_40k_1200_6,2,0,1,1_m4__unknot_xyz.npz',allow_pickle=True)['xyz']
+arr_3_1=np.load('outputs/100k_40k_1200_6,2,0,1,1_m4__3_1_xyz.npz',allow_pickle=True)['xyz']
+arr_4_1=np.load('outputs/100k_40k_1200_6,2,0,1,1_m4__4_1_xyz.npz',allow_pickle=True)['xyz']
 
 lookup_table = {0: arr_0, 3_1: arr_3_1, 4_1: arr_4_1}
 

@@ -2,16 +2,13 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 from .knot_structures import array_knot
 
-def sta_writhe(grid_dict,forward_map,width):
+def sta_writhe(knot_array, width):
     '''Calculate the writhe of a knot using the Gauss integral approximation.
     
     Parameters
     ----------
-    grid_dict : dict
-        Maps point indices to coordinates.
-
-    forward_map : dict
-        Maps each point index to the next point along the knot.
+    knot_array : array-like, shape (N,3)
+        Array of knot points.
 
     width : int
         Width of the local region for writhe calculation.
@@ -22,19 +19,18 @@ def sta_writhe(grid_dict,forward_map,width):
         Array of local Segment-to-All writhe values.
     '''
     with np.errstate(divide='ignore', invalid='ignore'):
-        wknot = array_knot(grid_dict,forward_map)
+        wknot = knot_array
         wtang = np.vstack((wknot[1:],wknot[0]))-wknot
         dots=[]
         mods=[]
         for kl in range(len(wknot)):
             vc = wknot[kl]-wknot
             cr = np.cross(wtang[kl], wtang)
-            print(vc.shape,cr.shape)
             
             dot=[]
             for m in range(len(wknot)):
                 dot.append(np.dot(cr[m], vc[m]))
-                print(dot[-1],dot)
+
             dots.append(dot)
             mod = np.linalg.norm(vc,axis=1)**3
             mods.append(mod)

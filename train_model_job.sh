@@ -9,4 +9,4 @@ module load bear-apps/2023a
 module load Python/3.11.3-GCCcore-12.3.0
 source venv/bin/activate
 
-python -u train_model.py $SLURM_ARRAY_TASK_ID
+python -u train_model_HPC.py $SLURM_ARRAY_TASK_ID
